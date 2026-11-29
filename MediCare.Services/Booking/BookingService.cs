@@ -17,7 +17,7 @@ public interface IBookingService
     /// <summary>Runs every booking rule without saving (used by the checkout page).</summary>
     Task<ServiceResult> ValidateAsync(int patientId, int doctorId, DateTime start);
 
-    Task<ServiceResult<int>> BookAsync(int patientId, BookAppointmentRequest request);
+    Task<ServiceResult<int>> BookAsync(int patientId, BookAppointmentRequest request, bool confirmAutomatically = false);
 
     Task<IReadOnlyList<PatientAppointmentDto>> GetPatientAppointmentsAsync(int patientId);
     Task<PatientAppointmentDto?> GetPatientAppointmentAsync(int patientId, int appointmentId);
@@ -146,7 +146,7 @@ public class BookingService : IBookingService
         return ServiceResult.Ok();
     }
 
-    public async Task<ServiceResult<int>> BookAsync(int patientId, BookAppointmentRequest request)
+    public async Task<ServiceResult<int>> BookAsync(int patientId, BookAppointmentRequest request, bool confirmAutomatically = false)
     {
         var notes = string.IsNullOrWhiteSpace(request.PatientNotes) ? null : request.PatientNotes.Trim();
         if (notes is { Length: > MaxNotesLength })
@@ -166,7 +166,7 @@ public class BookingService : IBookingService
             PatientId = patientId,
             AppointmentDate = request.Start.Date,
             StartTime = request.Start.TimeOfDay,
-            Status = _options.ConfirmAutomatically ? AppointmentStatus.Confirmed : AppointmentStatus.Pending,
+            Status = (_options.ConfirmAutomatically || confirmAutomatically) ? AppointmentStatus.Confirmed : AppointmentStatus.Pending,
             PatientNotes = notes
         };
 

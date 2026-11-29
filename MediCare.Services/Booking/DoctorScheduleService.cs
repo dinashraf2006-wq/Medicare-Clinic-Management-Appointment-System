@@ -110,6 +110,18 @@ public sealed class DoctorScheduleService(ApplicationDbContext db, BookingOption
         return updated == 1 ? ServiceResult.Ok() : ServiceResult.Fail("The appointment changed. Refresh and try again.");
     }
 
+    public async Task<ServiceResult> CompleteAppointmentAsync(int doctorId, int appointmentId)
+    {
+        var now = options.ClinicNow(clock);
+        var updated = await db.Appointments
+            .Where(a => a.Id == appointmentId && a.DoctorId == doctorId &&
+                a.Status == AppointmentStatus.Confirmed &&
+                (a.AppointmentDate < now.Date || (a.AppointmentDate == now.Date && a.StartTime <= now.TimeOfDay)))
+            .ExecuteUpdateAsync(update => update.SetProperty(a => a.Status, AppointmentStatus.Completed));
+
+        return updated == 1 ? ServiceResult.Ok() : ServiceResult.Fail("This appointment cannot be marked complete.");
+    }
+
     internal static async Task<bool> LockDoctorAsync(ApplicationDbContext db, int doctorId) =>
         // The transaction holds this row until it finishes so a booking and a schedule change cannot pass each other.
         await db.Doctors.Where(d => d.Id == doctorId)

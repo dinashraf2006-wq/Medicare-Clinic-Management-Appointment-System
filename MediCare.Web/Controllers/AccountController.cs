@@ -92,7 +92,7 @@ public class AccountController(
             if (result.Succeeded)
             {
                 if (await users.IsInRoleAsync(user, "Admin")) return RedirectToAction("Dashboard", "Admin");
-                if (await users.IsInRoleAsync(user, "Doctor")) return Redirect("/Doctor/Schedule");
+                if (await users.IsInRoleAsync(user, "Doctor")) return RedirectToAction("Index", "DoctorDashboard");
                 if (await users.IsInRoleAsync(user, "Patient"))
                 {
                     await accounts.EnsurePatientProfileAsync(user);

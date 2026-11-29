@@ -29,11 +29,14 @@
     <link rel="stylesheet" href="~/MediCare.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
+    @{
+        var isAuthPage = !isDemo && currentController == "Account" && currentAction is ("Login" or "Register");
+    }
     @if (isDemo)
     {
         <p class="alert alert-info rounded-0 text-center mb-0">Public demo · Fictional doctors and appointments</p>
     }
-    @if (User.Identity?.IsAuthenticated != true)
+    @if (!isAuthPage && User.Identity?.IsAuthenticated != true)
         {
             <header class="shefa-navbar sticky-top d-flex align-items-center">
                 <nav class="navbar navbar-expand-lg navbar-light container py-0 ">
@@ -116,7 +119,7 @@
                 </nav>
             </header>
         }
-        else
+        else if (!isAuthPage)
         {
             <header class="shefa-navbar sticky-top d-flex align-items-center">
                 <nav class="navbar navbar-expand-lg navbar-light container py-0">

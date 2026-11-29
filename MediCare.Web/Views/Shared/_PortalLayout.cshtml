@@ -20,10 +20,10 @@
     var nav = isDoctor
         ? new (string Key, string Icon, string Text, string Href)[]
         {
-            ("dashboard", "bi-grid", "Dashboard", "#"),
+            ("dashboard", "bi-grid", "Dashboard", "/DoctorDashboard"),
             ("schedule", "bi-calendar3", "My Schedule", "/Doctor/Schedule"),
-            ("appointments", "bi-clock", "Appointments", "#"),
-            ("patients", "bi-people", "Patients", "#"),
+            ("appointments", "bi-clock", "Appointments", "/DoctorDashboard/Appointments"),
+            ("patients", "bi-people", "Patients", "/DoctorDashboard/Patients"),
             ("records", "bi-file-earmark-medical", "Medical Records", "/Doctor/MedicalRecords"),
             ("prescriptions", "bi-capsule", "Prescriptions", "/Doctor/Prescriptions"),
             ("messages", "bi-chat-left", "Messages", "#"),
