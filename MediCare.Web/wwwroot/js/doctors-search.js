@@ -70,16 +70,32 @@
 
         const filterNames = ["searchTerm", "city", "specialty", "minFee", "maxFee"];
 
+        function findField(form, name) {
+            return form.querySelector(`[name="${name}" i]`);
+        }
+
         function syncForms(source, target) {
             filterNames.forEach(function (name) {
-                const src = source.querySelector(`[name="${name}"]`);
-                const dst = target.querySelector(`[name="${name}"]`);
-                if (src && dst) {
+                const src = findField(source, name);
+                const dst = findField(target, name);
+                if (src && dst && dst.value !== src.value) {
                     dst.value = src.value;
                 }
             });
         }
 
+        // Keep hidden fields updated as the user edits either form
+        ["input", "change"].forEach(function (eventName) {
+            topForm.addEventListener(eventName, function () {
+                syncForms(topForm, sideForm);
+            });
+
+            sideForm.addEventListener(eventName, function () {
+                syncForms(sideForm, topForm);
+            });
+        });
+
+        // Guarantee final values are copied right before a GET request is sent
         topForm.addEventListener("submit", function () {
             syncForms(topForm, sideForm);
         });

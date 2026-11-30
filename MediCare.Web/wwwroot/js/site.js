@@ -2,7 +2,6 @@
 // for details on configuring this project to bundle and minify static web assets.
 
 // Write your JavaScript code.
-
 document.addEventListener("DOMContentLoaded", function () {
     const navLinks = document.querySelectorAll("#shefaNavPills .nav-link");
 
@@ -25,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // 3. Scroll-spy: Automatically switch active pill as user scrolls sections on the Home page
-    const sectionIds = ["top-doctors", "specialties", "how-it-works", "about", "join-as-doctor"];
+    const sectionIds = ["home", "top-doctors", "specialties", "how-it-works", "about", "join-as-doctor"];
     window.addEventListener("scroll", function () {
         // Only run scroll-spy if we are on the Home page (where the "home" nav item exists and sections exist)
         const homeLink = document.querySelector('#shefaNavPills .nav-link[data-section="home"]');

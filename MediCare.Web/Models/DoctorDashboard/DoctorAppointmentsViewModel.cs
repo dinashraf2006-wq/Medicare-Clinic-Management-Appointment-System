@@ -1,4 +1,4 @@
-﻿namespace MediCare.Web.Models;
+﻿namespace MediCare.Web.Models.DoctorDashboard;
 
 public class DoctorAppointmentRowViewModel
 {
@@ -8,7 +8,6 @@ public class DoctorAppointmentRowViewModel
     public string PatientMeta { get; set; } = string.Empty;
     public DateTime AppointmentDate { get; set; }
     public TimeSpan StartTime { get; set; }
-    public string VisitType { get; set; } = "In-clinic";
     public string Reason { get; set; } = "General consultation";
     public string Status { get; set; } = "Pending";
 }
@@ -18,7 +17,6 @@ public class DoctorAppointmentsViewModel
     public int TodayCount { get; set; }
     public int TodayCompletedCount { get; set; }
     public int PendingCount { get; set; }
-    public int VideoVisitsWeekCount { get; set; }
     public int NoShowsMonthCount { get; set; }
 
     public string ActiveTab { get; set; } = "Requests";

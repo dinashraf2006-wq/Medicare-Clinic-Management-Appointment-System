@@ -128,37 +128,6 @@
     flex-shrink: 0;
 }
 
-/* Floating Rating Card on Right */
-.shefa-rating-card {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--shefa-line);
-    border-radius: 16px;
-    padding: 14px 20px;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.shefa-avatar-stack span {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    color: #ffffff;
-    font-size: 0.72rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #ffffff;
-    margin-left: -8px;
-}
-
-    .shefa-avatar-stack span:first-child {
-        margin-left: 0;
-    }
-
 @media (max-width: 767.98px) {
     .shefa-search-box {
         border-radius: 20px;
@@ -170,53 +139,6 @@
     }
 }
 
-/* =========================================
-   Section 2: Floating Stats Strip
-   ========================================= */
-.shefa-stats-wrapper {
-    position: relative;
-    z-index: 10;
-    margin-top: -54px; /* Pulls the card upward to overlap the bottom of the Hero */
-    margin-bottom: 72px;
-}
-
-.shefa-stats-card {
-    background: #ffffff;
-    border: 1px solid var(--shefa-line);
-    border-radius: 20px;
-    padding: 28px 20px;
-    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
-}
-
-.shefa-stat-item {
-    text-align: center;
-    padding: 8px 16px;
-}
-
-.shefa-stat-number {
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
-    font-weight: 800;
-    color: var(--shefa-navy);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-}
-
-.shefa-stat-accent {
-    color: var(--shefa-primary);
-}
-
-.shefa-stat-label {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--shefa-muted);
-    margin-top: 4px;
-}
-
-@media (min-width: 768px) {
-    .shefa-stat-border-end {
-        border-right: 1px solid var(--shefa-line);
-    }
-}
 /* =========================================
    Section 3: Top Rated Doctors
    ========================================= */
@@ -267,35 +189,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.shefa-verified-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: rgba(255, 255, 255, 0.95);
-    color: var(--shefa-primary-dark);
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
-}
-
-.shefa-rating-pill {
-    position: absolute;
-    bottom: 12px;
-    right: 12px;
-    background: rgba(255, 255, 255, 0.95);
-    color: var(--shefa-ink);
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
 }
 
 .shefa-doctor-meta {
@@ -504,21 +397,6 @@
     flex-shrink: 0;
     font-size: 1.1rem;
 }
-
-.shefa-btn-outline-light {
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    color: #ffffff;
-    border-radius: 999px;
-    padding: 10px 24px;
-    font-weight: 600;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-    .shefa-btn-outline-light:hover {
-        background-color: rgba(255, 255, 255, 0.12);
-        border-color: #ffffff;
-        color: #ffffff;
-    }
 
 @media (max-width: 767.98px) {
     .shefa-portal-banner {

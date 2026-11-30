@@ -1,4 +1,4 @@
-﻿namespace MediCare.Web.Models;
+﻿namespace MediCare.Web.Models.DoctorDashboard;
 
 public class DoctorPatientRowViewModel
 {

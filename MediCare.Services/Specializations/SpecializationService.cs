@@ -10,14 +10,32 @@ namespace MediCare.Services.Specializations
         {
             _unitOfWork = unitOfWork;
         }
-        public async Task<IReadOnlyList<Specialization>> GetAllSpecializationsAsync(string? search = null)
+        public async Task<IReadOnlyList<SpecialtizationDto>> GetAllSpecializationsAsync(string? search = null)
         {
-            return await _unitOfWork.Specialization.GetAllWithDoctorsAsync(search);
+            var specializations = await _unitOfWork.Specialization.GetAllWithDoctorsAsync(search);
+            return specializations.Where(s => s is not null).Select(MapToDto).ToList();
+        }
+
+        private static SpecialtizationDto MapToDto(Specialization s)
+        {
+                var slug = s.Name?.Trim().ToLowerInvariant();
+                var imageUrl = string.IsNullOrWhiteSpace(slug)
+                    ? null
+                    : $"/images/specialties/{slug}.jpg";
+
+                return new SpecialtizationDto
+                {
+                    Id = s.Id,
+                    Name = s.Name,
+                    Description = s.Description,
+                    DoctorCount = s.Doctors?.Count ?? 0,
+                    ImageUrl = imageUrl
+                };
         }
     }
 
     public interface ISpecializationService
     {
-        Task<IReadOnlyList<Specialization>> GetAllSpecializationsAsync(string? search = null);
+        Task<IReadOnlyList<SpecialtizationDto>> GetAllSpecializationsAsync(string? search = null);
     }
 }

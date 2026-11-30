@@ -20,20 +20,19 @@
         ? new (string Key, string Icon, string Text, string Href)[]
         {
             ("dashboard", "bi-grid", "Dashboard", Url.Action("Index", "DoctorDashboard") ?? "/DoctorDashboard"),
-            ("schedule", "bi-calendar3", "My Schedule", "#"),
-            ("appointments", "bi-clock", "Appointments", Url.Action("Appointments", "DoctorDashboard") ?? "/DoctorDashboard/Appointments"),
+            ("schedule", "bi-calendar3", "My Schedule",Url.Action("Schedule", "DoctorDashboard") ?? "/Schedule"),
+            ("appointments", "bi-clock", "Appointments", Url.Action("Appointments", "DoctorDashboard") ?? "/Appointments"),
             ("patients", "bi-people", "Patients", Url.Action("Patients", "DoctorDashboard") ?? "/Patients"),
             ("records", "bi-file-earmark-medical", "Medical Records", "/Doctor/MedicalRecords"),
             ("prescriptions", "bi-capsule", "Prescriptions", "/Doctor/Prescriptions"),
         }
         : new (string Key, string Icon, string Text, string Href)[]
         {
-            ("dashboard", "bi-grid", "Dashboard", "#"),
+            ("dashboard", "bi-grid", "Dashboard", Url.Action("Index", "PatientDashboard") ?? "/Patients"),
             ("appointments", "bi-calendar3", "My Appointments", "/Patient/Appointments"),
             ("book", "bi-calendar-plus", "Book Appointment", "/Patient/Book"),
             ("records", "bi-file-earmark-medical", "Medical Records", "/Patient/MedicalRecords"),
             ("prescriptions", "bi-capsule", "Prescriptions", "/Patient/Prescriptions"),
-            ("labs", "bi-eyedropper", "Lab Results", "#"),
         };
 }
 

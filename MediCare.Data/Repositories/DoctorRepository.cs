@@ -5,12 +5,8 @@ namespace MediCare.Data.Repositories
 {
     public class DoctorRepository : GenericRepository<Doctor>, IDoctorRepository
     {
-        private readonly ApplicationDbContext _context;
 
-        public DoctorRepository(ApplicationDbContext context) : base(context)
-        {
-            _context = context;
-        }
+        public DoctorRepository(ApplicationDbContext context) : base(context) {}
 
         public async Task<IEnumerable<Doctor>> SearchDoctorsAsync(
     string? searchTerm,
@@ -19,7 +15,7 @@ namespace MediCare.Data.Repositories
     decimal? maxFee,
     string? city = null)
         {
-            var query = _context.Doctors
+            var query = Set
                 .Include(d => d.User)
                 .Include(d => d.Specialization)
                 .AsQueryable();
@@ -59,7 +55,7 @@ namespace MediCare.Data.Repositories
 
         public async Task<IEnumerable<Doctor>> GetAllWithDetailsAsync()
         {
-            return await _context.Doctors
+            return await Set
                 .Include(d => d.User)
                 .Include(d => d.Specialization)
                 .ToListAsync();
@@ -67,17 +63,17 @@ namespace MediCare.Data.Repositories
 
         public async Task<IEnumerable<Doctor>> GetFeaturedDoctorsAsync(int count = 4)
         {
-            return await _context.Doctors
+            return await Set
                 .Include(d => d.User)
                 .Include(d => d.Specialization)
-                .OrderByDescending(d => d.ConsultationFee) // Example criteria for "featured"
+                .OrderByDescending(d => d.ConsultationFee)
                 .Take(count)
                 .ToListAsync();
         }
 
         public async Task<Doctor?> GetByIdWithDetailsAsync(int id)
         {
-            return await _context.Doctors
+            return await Set
                 .Include(d => d.User)
                 .Include(d => d.Specialization)
                 .FirstOrDefaultAsync(d => d.Id == id);

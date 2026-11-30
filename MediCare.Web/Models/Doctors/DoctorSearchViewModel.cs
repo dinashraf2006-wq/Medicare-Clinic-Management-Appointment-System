@@ -12,6 +12,14 @@ namespace MediCare.Web.Models.Doctors
         public decimal? MinFee { get; set; }
         public decimal? MaxFee { get; set; }
 
+        public string? SortBy { get; set; }
+
+        // Pagination
+        public int PageNumber { get; set; } = 1;
+        public int PageSize { get; set; } = 5;
+        public int TotalCount { get; set; }
+        public int TotalPages => PageSize > 0 ? (int)Math.Ceiling((double)TotalCount / PageSize) : 0;
+
         // Dynamic dropdown data
         public List<string> AvailableCities { get; set; } = new();
 

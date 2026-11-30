@@ -1,5 +1,4 @@
-﻿
-namespace MediCare.Services.Doctors
+﻿namespace MediCare.Services.Doctors
 {
     public class DoctorDto
     {
@@ -9,8 +8,7 @@ namespace MediCare.Services.Doctors
             public decimal ConsultationFee { get; set; }
             public string? Bio { get; set; }
             public string? ProfileImageUrl { get; set; }
-
-        public string City { get; set; } = string.Empty;
+            public string City { get; set; } = string.Empty;
 
     }
 }
