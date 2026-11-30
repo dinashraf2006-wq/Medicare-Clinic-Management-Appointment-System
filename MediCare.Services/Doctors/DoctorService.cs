@@ -1,4 +1,6 @@
-﻿using MediCare.Data.Repositories;
+﻿using MediCare.Data.Entities;
+using MediCare.Data.Repositories;
+using System.Numerics;
 
 namespace MediCare.Services.Doctors
 {
@@ -12,7 +14,7 @@ namespace MediCare.Services.Doctors
 
     public class DoctorService : IDoctorService
     {
-        private readonly IUnitOfWork _unitOfWork; // Or whatever UnitOfWork/DbContext pattern your team uses
+        private readonly IUnitOfWork _unitOfWork;
 
         public DoctorService(IUnitOfWork unitOfWork)
         {
@@ -23,16 +25,7 @@ namespace MediCare.Services.Doctors
         {
             var doctors = await _unitOfWork.Doctors.SearchDoctorsAsync(doctorName, specialty, minFee, maxFee, city);
 
-            return doctors.Select(d => new DoctorDto
-            {
-                Id = d.Id,
-                FullName = d.User?.FullName ?? "Dr. Unknown",
-                SpecializationName = d.Specialization?.Name ?? "General",
-                City = string.IsNullOrWhiteSpace(d.City) ? "Cairo" : d.City,
-                ConsultationFee = d.ConsultationFee,
-                Bio = d.Bio,
-                ProfileImageUrl = string.IsNullOrWhiteSpace(d.ProfileImageUrl) ? "/images/default-doctor.png" : d.ProfileImageUrl
-            });
+            return doctors.Select(MapToDto);
         }
 
         public async Task<IEnumerable<string>> GetAvailableCitiesAsync()
@@ -50,41 +43,30 @@ namespace MediCare.Services.Doctors
         {
             var topDoctors = await _unitOfWork.Doctors.GetAllWithDetailsAsync();
             return topDoctors
-               .OrderByDescending(d => d.Id)
                .Take(count)
-               .Select(d => new DoctorDto
-            {
-                Id = d.Id,
-                FullName = d.User?.FullName ?? "Dr. Unknown",
-                SpecializationName = d.Specialization?.Name ?? "General",
-                City = string.IsNullOrWhiteSpace(d.City) ? "Cairo" : d.City,
-                ConsultationFee = d.ConsultationFee,
-                Bio = d.Bio,
-                ProfileImageUrl = string.IsNullOrWhiteSpace(d.ProfileImageUrl) ? "/images/default-doctor.png" : d.ProfileImageUrl
-            }).ToList();
+               .Select(MapToDto).ToList();
         }
 
-        // Add to DoctorService
         public async Task<DoctorDto?> GetDoctorByIdAsync(int id)
         {
-            var doctors = await _unitOfWork.Doctors.GetAllWithDetailsAsync();
-            var doctor = doctors.FirstOrDefault(d => d.Id == id);
+            var doctor = await _unitOfWork.Doctors.GetByIdWithDetailsAsync(id);
 
-            if (doctor == null)
-                return null;
-
-            return new DoctorDto
-            {
-                Id = doctor.Id,
-                FullName = doctor.User?.FullName ?? "Dr. Unknown",
-                SpecializationName = doctor.Specialization?.Name ?? "General",
-                City = string.IsNullOrWhiteSpace(doctor.City) ? "Cairo" : doctor.City,
-                ConsultationFee = doctor.ConsultationFee,
-                Bio = doctor.Bio,
-                ProfileImageUrl = string.IsNullOrWhiteSpace(doctor.ProfileImageUrl)
-                    ? "/images/default-doctor.png"
-                    : doctor.ProfileImageUrl
-            };
+            return doctor is null ? null : MapToDto(doctor);
         }
+
+        private static DoctorDto MapToDto(Doctor d) => new()
+        {
+            Id = d.Id,
+            FullName = (d.User.FullName.StartsWith("Dr. ") ? d.User?.FullName : "Dr. " + d.User?.FullName) ?? "Dr. Unknown",
+            SpecializationName = d.Specialization?.Name ?? "General",
+            City = string.IsNullOrWhiteSpace(d.City) ? "Cairo" : d.City,
+            ConsultationFee = d.ConsultationFee,
+            Bio = string.IsNullOrWhiteSpace(d.Bio)
+                    ? $"{d.User?.FullName} is an experienced {d.Specialization?.Name} specialist dedicated to clear, patient-centered care and evidence-based treatment."
+                    : d.Bio,
+            ProfileImageUrl = string.IsNullOrWhiteSpace(d.ProfileImageUrl)
+        ? "/images/default-doctor.png"
+        : d.ProfileImageUrl
+        };
     }
 }

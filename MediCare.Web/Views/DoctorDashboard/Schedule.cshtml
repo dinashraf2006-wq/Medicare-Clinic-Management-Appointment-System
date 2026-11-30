@@ -1,0 +1,144 @@
+﻿@using System.Globalization
+@using MediCare.Web.Models
+@model DoctorScheduleViewModel
+
+@{
+    Layout = "_DoctorPortalLayout";
+    ViewData["Title"] = "My Schedule";
+    ViewData["ActiveNav"] = "schedule";
+
+    var prevWeek = Model.WeekStart.AddDays(-7);
+    var nextWeek = Model.WeekStart.AddDays(7);
+    var weekEnd = Model.WeekStart.AddDays(6);
+
+    string FormatTime(TimeSpan ts) =>
+        DateTime.Today.Add(ts).ToString("hh:mm tt", CultureInfo.InvariantCulture);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/doctor-dashboard.css" asp-append-version="true" />
+}
+
+<div class="mr-portal mr-theme-dark" style="min-height: auto; background: transparent;">
+    <!-- Header + Week Range Controls -->
+    <div class="mr-page-header align-items-start align-items-md-center flex-column flex-md-row gap-3">
+        <div>
+            <h1 class="mr-title">My Schedule</h1>
+            <p class="mr-subtitle mb-0">
+                @Model.WeekStart.ToDateTime(TimeOnly.MinValue).ToString("MMM dd", CultureInfo.InvariantCulture)
+                –
+                @weekEnd.ToDateTime(TimeOnly.MinValue).ToString("MMM dd, yyyy", CultureInfo.InvariantCulture)
+            </p>
+        </div>
+
+        <div class="ds-week-nav">
+            <a asp-action="Schedule"
+               asp-route-weekStart="@prevWeek.ToString("yyyy-MM-dd")"
+               class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                <i class="bi bi-chevron-left"></i> Prev
+            </a>
+            <a asp-action="Schedule"
+               class="btn btn-sm mr-chip rounded-pill px-3">
+                This Week
+            </a>
+            <a asp-action="Schedule"
+               asp-route-weekStart="@nextWeek.ToString("yyyy-MM-dd")"
+               class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                Next <i class="bi bi-chevron-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- 3 Summary KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="mr-card dd-kpi-card">
+                <div class="dd-kpi-top">
+                    <span class="mr-label mb-0">Active Days</span>
+                    <span class="mr-stat-icon stat-teal"><i class="bi bi-calendar-week"></i></span>
+                </div>
+                <div class="mr-stat-value">@Model.ActiveDaysCount / 7</div>
+                <div class="mr-muted small mt-1">Days with working hours</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mr-card dd-kpi-card">
+                <div class="dd-kpi-top">
+                    <span class="mr-label mb-0">Working Blocks</span>
+                    <span class="mr-stat-icon stat-purple"><i class="bi bi-clock"></i></span>
+                </div>
+                <div class="mr-stat-value">@Model.TotalShiftsCount</div>
+                <div class="mr-muted small mt-1">Scheduled availability windows</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mr-card dd-kpi-card">
+                <div class="dd-kpi-top">
+                    <span class="mr-label mb-0">Booked Visits</span>
+                    <span class="mr-stat-icon stat-green"><i class="bi bi-journal-check"></i></span>
+                </div>
+                <div class="mr-stat-value">@Model.WeeklyBookedCount</div>
+                <div class="mr-muted small mt-1">Active appointments in range</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7-Day Schedule Table -->
+    <div class="mr-card">
+        <div class="mr-card-header">
+            <h2 class="mr-card-title mb-0">Weekly Availability</h2>
+            <span class="mr-badge badge-status-muted">7-Day View</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table mr-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>DAY</th>
+                        <th>DATE</th>
+                        <th>WORKING HOURS</th>
+                        <th class="text-end">BOOKED</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var day in Model.Days)
+                    {
+                        <tr>
+                            <td>
+                                <span class="fw-semibold">@day.DayLabel</span>
+                                @if (day.IsToday)
+                                {
+                                    <span class="mr-badge badge-status-ok ms-2">Today</span>
+                                }
+                            </td>
+                            <td class="mr-muted">@day.DateLabel</td>
+                            <td>
+                                @if (!day.Shifts.Any())
+                                {
+                                    <span class="ds-day-off">Day off — no working hours</span>
+                                }
+                                else
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var shift in day.Shifts)
+                                        {
+                                            <span class="ds-shift-chip">
+                                                <i class="bi bi-clock"></i>
+                                                @FormatTime(shift.Start) – @FormatTime(shift.End)
+                                            </span>
+                                        }
+                                    </div>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <span class="mr-badge badge-status-muted">
+                                    @day.BookedCount @(day.BookedCount == 1 ? "slot" : "slots")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

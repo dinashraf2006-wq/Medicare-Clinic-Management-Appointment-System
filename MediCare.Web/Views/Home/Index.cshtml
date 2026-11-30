@@ -2,11 +2,6 @@
 
 @{
     ViewData["Title"] = "Healthcare Reimagined";
-}
-
-@{
-    var bookingUrl = Url.Action("Index", "Doctors"); // or your booking controller/action
-    var loginUrl = Url.Action("Login", "Account", new { returnUrl = bookingUrl });
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
 }
 
@@ -15,7 +10,7 @@
 }
 
 <!-- Section 1: Hero Section -->
-<section class="shefa-hero">
+<section id="home" class="shefa-hero">
     <div class="container">
         <div class="row align-items-end">
             <!-- Left Content Column -->
@@ -104,6 +99,12 @@
         <div class="row g-4">
             @foreach (var doctor in Model.TopDoctors)
             {
+                var bookingTarget = $"/Patient/Book/{doctor.Id}";
+
+                var bookHref = User.Identity?.IsAuthenticated == true
+                    ? bookingTarget
+                    : Url.Action("Login", "Account", new { returnUrl = bookingTarget });
+
                 var initials = string.Join("", doctor.FullName
                     .Replace("Dr.", "")
                     .Split(' ', StringSplitOptions.RemoveEmptyEntries)
@@ -113,17 +114,22 @@
                 <div class="col-12 col-sm-6 col-lg-3">
                     <div class="shefa-doctor-card">
                         <div class="shefa-doctor-avatar-box">
-
-                            <img src="@doctor.ProfileImageUrl"
-                                 alt="@doctor.FullName"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                            <div class="shefa-doctor-initials" style="display: none;">@initials</div>
+                            @if (!string.IsNullOrWhiteSpace(doctor.ProfileImageUrl))
+                            {
+                                <img src="@doctor.ProfileImageUrl"
+                                     alt="@doctor.FullName"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                <div class="shefa-doctor-initials" style="display: none;">@initials</div>
+                            }
+                            else
+                            {
+                                <div class="shefa-doctor-initials">@initials</div>
+                            }
                         </div>
-
                         <div class="mb-1">
                             <span class="badge rounded-pill fw-semibold"
                                   style="background-color: var(--shefa-primary-soft); color: var(--shefa-primary-dark); font-size: 0.75rem;">
-                                @doctor.Specialty
+                                @doctor.SpecializationName
                             </span>
                         </div>
 
@@ -140,7 +146,7 @@
                             </div>
                         </div>
 
-                        <a href="@(isAuthenticated ? bookingUrl : loginUrl)"
+                        <a href="@bookHref"
                            class="btn shefa-btn-primary w-100 mt-auto text-center">
                             Book Appointment
                         </a>
@@ -187,9 +193,6 @@
                                     <i class="bi bi-activity"></i>
                                 </div>
                             }
-                            <div class="align-items-center justify-content-center w-100 h-100" style="display: none;">
-                                <i class="bi bi-activity fs-1" style="color: var(--shefa-primary);"></i>
-                            </div>
                         </div>
                         <div class="d-flex justify-content-between align-items-center px-1">
                             <div>
@@ -231,7 +234,7 @@
                     </div>
                     <h5 class="fw-bold text-dark mb-2">Search &amp; Compare</h5>
                     <p class="text-muted small mb-0" style="line-height: 1.65;">
-                        Filter verified specialists by city, consultation fees, patient ratings, and availability to find your ideal match.
+                        Filter verified specialists by city, consultation fees, and availability to find your ideal match.
                     </p>
                 </div>
             </div>

@@ -1,5 +1,5 @@
 ﻿@using System.Globalization
-@using MediCare.Web.Models
+@using MediCare.Web.Models.DoctorDashboard
 @model DoctorAppointmentsViewModel
 
 @{
@@ -25,78 +25,6 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/doctor-dashboard.css" asp-append-version="true" />
-    <style>
-        .da-toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .da-search-box {
-            position: relative;
-            min-width: 230px;
-        }
-
-            .da-search-box i {
-                position: absolute;
-                left: 0.85rem;
-                top: 50%;
-                transform: translateY(-50%);
-                color: var(--mr-muted, #94a3b8);
-                pointer-events: none;
-            }
-
-        .da-search-input {
-            padding-left: 2.25rem;
-            border-radius: 999px;
-        }
-
-        .da-tabs {
-            display: inline-flex;
-            gap: 0.25rem;
-            padding: 0.2rem;
-            border-radius: 0.65rem;
-            background: rgba(15, 23, 42, 0.55);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-        }
-
-        .da-tab-btn {
-            border: 0;
-            background: transparent;
-            color: var(--mr-muted, #94a3b8);
-            padding: 0.35rem 0.8rem;
-            border-radius: 0.5rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            text-decoration: none;
-        }
-
-            .da-tab-btn.is-active {
-                background: var(--mr-accent, #0ea5e9);
-                color: #fff;
-            }
-
-        .da-type-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.25rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .da-type-clinic {
-            background: rgba(20, 184, 166, 0.14);
-            color: #2dd4bf;
-        }
-
-        .da-type-video {
-            background: rgba(139, 92, 246, 0.16);
-            color: #c4b5fd;
-        }
-    </style>
 }
 
 <div class="mr-portal mr-theme-dark" style="min-height: auto; background: transparent;">
@@ -167,7 +95,7 @@
             <h2 class="mr-card-title mb-0">All appointments</h2>
 
             <div class="da-tabs">
-                @foreach (var t in new[] { "Requests", "Upcoming", "Completed", "Cancelled" })
+                @foreach (var t in new[] { "Upcoming", "Requests", "Completed", "Cancelled" })
                 {
                     <a asp-action="Appointments"
                        asp-route-tab="@t"

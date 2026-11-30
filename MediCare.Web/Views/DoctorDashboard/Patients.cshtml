@@ -1,6 +1,6 @@
 ﻿@using System.Globalization
 @using MediCare.Services.MedicalRecords
-@using MediCare.Web.Models
+@using MediCare.Web.Models.DoctorDashboard
 @model IReadOnlyList<DoctorPatientRowViewModel>
 
 @{
@@ -40,50 +40,6 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/doctor-dashboard.css" asp-append-version="true" />
-    <style>
-        .dp-toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .dp-search-box {
-            position: relative;
-            min-width: 240px;
-        }
-
-            .dp-search-box i {
-                position: absolute;
-                left: 0.85rem;
-                top: 50%;
-                transform: translateY(-50%);
-                color: var(--mr-muted, #94a3b8);
-                pointer-events: none;
-            }
-
-        .dp-search-input {
-            padding-left: 2.25rem;
-            border-radius: 999px;
-        }
-
-        .dp-status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 0.4rem;
-        }
-
-        .dp-row-link {
-            color: inherit;
-            text-decoration: none;
-        }
-
-            .dp-row-link:hover {
-                text-decoration: underline;
-            }
-    </style>
 }
 
 <div class="mr-portal mr-theme-dark" style="min-height: auto; background: transparent;">

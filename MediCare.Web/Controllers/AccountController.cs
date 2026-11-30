@@ -205,6 +205,22 @@ namespace MediCare.Web.Controllers
                         await _unitOfWork.SaveChangesAsync();
                     }
                 }
+                else if (requestedRole == "Patient")
+                {
+                    var existingPatient = await _unitOfWork.Repository<Patient>()
+                        .FirstOrDefaultAsync(p => p.UserId == user.Id);
+
+                    if (existingPatient == null)
+                    {
+                        var patient = new Patient
+                        {
+                            UserId = user.Id
+                        };
+
+                        await _unitOfWork.Repository<Patient>().AddAsync(patient);
+                        await _unitOfWork.SaveChangesAsync();
+                    }
+                }
                 // Automatically sign in the user after successful registration
                 await _signInManager.SignInAsync(user, isPersistent: false);
 
@@ -216,6 +232,10 @@ namespace MediCare.Web.Controllers
                 else if (requestedRole == "Admin")
                 {
                     return RedirectToAction("Dashboard", "Admin"); // Admin Dashboard
+                }
+                else if (requestedRole == "Patient")
+                {
+                    return RedirectToAction("Index", "PatientDashboard"); // Patient Dashboard
                 }
 
                 return RedirectToAction("Index", "Home"); // Default to home
@@ -233,16 +253,19 @@ namespace MediCare.Web.Controllers
 
         // ==================== GET: Login ====================
         [HttpGet]
-        public IActionResult Login()
+        public IActionResult Login(string? returnUrl = null)
         {
+            ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
 
         // ==================== POST: Login ====================
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(LoginViewModel model)
+        public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
         {
+            ViewData["ReturnUrl"] = returnUrl;
+
             if (!ModelState.IsValid)
                 return View(model);
 
@@ -287,6 +310,27 @@ namespace MediCare.Web.Controllers
                     }
 
                     return RedirectToAction("Index", "DoctorDashboard");
+                }
+                else if (await _userManager.IsInRoleAsync(user, "Patient"))
+                {
+                    var patientProfile = await _unitOfWork.Repository<Patient>()
+                        .FirstOrDefaultAsync(p => p.UserId == user.Id);
+
+                    if (patientProfile == null)
+                    {
+                        await _unitOfWork.Repository<Patient>().AddAsync(new Patient
+                        {
+                            UserId = user.Id
+                        });
+                        await _unitOfWork.SaveChangesAsync();
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    {
+                        return LocalRedirect(returnUrl);
+                    }
+
+                    return RedirectToAction("Index", "PatientDashboard");
                 }
                 else if (await _userManager.IsInRoleAsync(user, "Admin"))
                 {

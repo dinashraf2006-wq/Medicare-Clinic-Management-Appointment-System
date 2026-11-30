@@ -39,8 +39,7 @@
 <body>
     @if (!isAuthPage)
         {
-            @if (!User.Identity.IsAuthenticated)
-            {
+
                 <header class="shefa-navbar sticky-top d-flex align-items-center">
                     <nav class="navbar navbar-expand-lg navbar-light container py-0 ">
                         <!-- Left: Shefa Logo -->
@@ -63,7 +62,7 @@
                             {
                                 <ul class="navbar-nav mx-auto shefa-nav-pill-group my-3 my-lg-0" id="shefaNavPills">
                                     <li class="nav-item">
-                                        <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <a class="nav-link @(currentController == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">
                                             <i class="bi bi-arrow-left"></i>
                                             <span>Patient Home</span>
                                         </a>
@@ -79,19 +78,19 @@
                             {
                                 <ul class="navbar-nav mx-auto shefa-nav-pill-group my-3 my-lg-0" id="shefaNavPills">
                                     <li class="nav-item">
-                                        <a class="nav-link @(currentController == "Home" ? "active" : "")"
+                                        <a class="nav-link"
                                         data-section="home"
-                                        asp-controller="Home" asp-action="Index">Home</a>
+                                        asp-controller="Home" asp-action="Index" asp-fragment="home">Home</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link @(currentController == "Doctors" ? "active" : "")"
+                                        <a class="nav-link"
                                         data-section="top-doctors"
-                                        asp-controller="Doctors" asp-action="Index">Find Doctors</a>
+                                   asp-controller="Home" asp-action="Index" asp-fragment="top-doctors">Find Doctors</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link @(currentController == "Specialties" ? "active" : "")"
+                                        <a class="nav-link"
                                         data-section="specialties"
-                                        asp-controller="Specialties" asp-action="Index">Specialties</a>
+                                   asp-controller="Home" asp-action="Index" asp-fragment="specialties">Specialties</a>
                                     </li>
                                     <li class="nav-item">
                                         <a class="nav-link"
@@ -111,34 +110,37 @@
                                 </ul>
                             }
                             <!-- Right: Auth Buttons -->
-                            <div class="d-flex align-items-center gap-3 pb-3 pb-lg-0 ms-auto">
-                                <a asp-controller="Account" asp-action="Login" class="shefa-btn-login">Log In</a>
-                                <a asp-controller="Account" asp-action="Register" class="btn shefa-btn-primary">Sign Up</a>
-                            </div>
-                        </div>
-                    </nav>
-                </header>
-            }
-            else
-            {
-                <header class="shefa-navbar sticky-top d-flex align-items-center">
-                    <nav class="navbar navbar-expand-lg navbar-light container py-0">
-                        <a class="navbar-brand shefa-brand d-flex align-items-center gap-2 m-0" asp-controller="Home" asp-action="Index">
-                            <span class="shefa-brand-icon">
-                                <i class="bi bi-heart"></i>
+<div class="d-flex align-items-center gap-3 pb-3 pb-lg-0 ms-auto">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+                            <span class="small text-muted">
+                                Logged in as <strong class="text-dark">@User.Identity?.Name</strong>
                             </span>
-                            <span>Shefa<span class="shefa-brand-dot">.</span></span>
-                        </a>
-                        <div class="ms-auto">
-                            <span class="text-muted me-3">Hello, @User.Identity?.Name</span>
-                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                                <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
-                            </form>
+                        if (User.IsInRole("Doctor"))
+                        {
+                                <a asp-controller="DoctorDashboard" asp-action="Index" class="btn shefa-btn-login">Dashboard</a>
+                        }
+                        else if (User.IsInRole("Patient"))
+                        {
+                                <a asp-controller="PatientDashboard" asp-action="Index" class="btn shefa-btn-login">Dashboard</a>
+                        }
+        <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn shefa-btn-primary">Log Out</button>
+        </form>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login" class="shefa-btn-login">Log In</a>
+        <a asp-controller="Account" asp-action="Register" class="btn shefa-btn-primary">Sign Up</a>
+    }
+</div>
+                            
                         </div>
                     </nav>
                 </header>
             }
-        }
+
     <!-- Main Page Content -->
     <main role="main">
         @RenderBody()

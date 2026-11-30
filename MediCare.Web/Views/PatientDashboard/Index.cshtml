@@ -1,0 +1,160 @@
+﻿@model MediCare.Web.Models.PatientDashboardViewModel
+@{
+    ViewData["Title"] = "Patient Dashboard";
+    ViewData["Portal"] = "patient";
+    ViewData["ActiveNav"] = "dashboard";
+    Layout = "_PatientPortalLayout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/patient-dashboard.css" asp-append-version="true" />
+}
+
+<div class="pd-dash">
+    <!-- Greeting Header -->
+    <div class="mr-page-header">
+        <div>
+            <h1 class="mr-title">Good morning, @Model.FirstName</h1>
+            <p class="mr-subtitle">Your health journey matters. Here's what's next.</p>
+        </div>
+        <div class="mr-page-actions">
+            <a href="/Patient/Book" class="btn mr-btn-primary">
+                <i class="bi bi-plus-lg"></i> Book Appointment
+            </a>
+        </div>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <div class="pd-kpi-grid">
+        <div class="mr-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="mr-stat-icon stat-teal"><i class="bi bi-calendar-event"></i></span>
+                <i class="bi bi-three-dots mr-muted"></i>
+            </div>
+            <div class="mr-muted small fw-medium">Upcoming Appointment</div>
+            <div class="pd-kpi-value">@Model.UpcomingSummaryTitle</div>
+            <div class="mr-muted small mt-1 mb-3">@Model.UpcomingSummarySubtitle</div>
+            <a href="/Patient/Appointments" class="pd-accent-link">View details <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="mr-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="mr-stat-icon stat-green"><i class="bi bi-capsule"></i></span>
+                <i class="bi bi-three-dots mr-muted"></i>
+            </div>
+            <div class="mr-muted small fw-medium">Prescriptions</div>
+            <div class="pd-kpi-value">@Model.ActivePrescriptionsCount Active</div>
+            <div class="mr-muted small mt-1 mb-3">@Model.PrescriptionsSubtitle</div>
+            <a href="/Patient/Prescriptions" class="pd-accent-link">View prescriptions <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="mr-card" id="lab-results">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="mr-stat-icon stat-purple"><i class="bi bi-eyedropper"></i></span>
+                <i class="bi bi-three-dots mr-muted"></i>
+            </div>
+            <div class="mr-muted small fw-medium">Lab Results</div>
+            <div class="pd-kpi-value">@Model.LabResultsCount Lab Reports</div>
+            <div class="mr-muted small mt-1 mb-3">@Model.LabResultsSubtitle</div>
+            <a href="/Patient/MedicalRecords" class="pd-accent-link">View results <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="mr-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="mr-stat-icon stat-blue"><i class="bi bi-file-earmark-text"></i></span>
+                <i class="bi bi-three-dots mr-muted"></i>
+            </div>
+            <div class="mr-muted small fw-medium">Medical Records</div>
+            <div class="pd-kpi-value">@Model.MedicalRecordsStatus</div>
+            <div class="mr-muted small mt-1 mb-3">@Model.MedicalRecordsSubtitle</div>
+            <a href="/Patient/MedicalRecords" class="pd-accent-link">View records <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Main Two-Column Grid -->
+    <div class="pd-workspace">
+        <div class="pd-stack">
+            <!-- Appointment History -->
+            <section class="mr-card">
+                <div class="mr-card-header">
+                    <h2 class="mr-card-title">Appointment History</h2>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="mr-search">
+                            <i class="bi bi-search"></i>
+                            <input type="text" id="pdSearchInput" placeholder="Filter history..." />
+                        </div>
+                        <a href="/Patient/Appointments" class="pd-accent-link">View all <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                @if (Model.AppointmentHistory.Count > 0)
+                {
+                    <div class="table-responsive">
+                        <table class="table mr-table align-middle mb-0" id="pdHistoryTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Doctor</th>
+                                    <th>Specialty</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var row in Model.AppointmentHistory)
+                                {
+                                    <tr>
+                                        <td class="mr-muted">@row.Date.ToString("MMM d, yyyy")</td>
+                                        <td class="fw-semibold">@row.DoctorName</td>
+                                        <td class="mr-muted">@row.SpecialtyName</td>
+                                        <td class="mr-muted small fw-medium">@row.StatusText</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="pd-empty-box">No past appointments recorded yet.</div>
+                }
+            </section>
+        </div>
+
+        <div class="pd-stack">
+            <!-- Today's Medications -->
+            <section class="mr-card">
+                <div class="mr-card-header">
+                    <h2 class="mr-card-title">Today's Medications</h2>
+                    <a href="/Patient/Prescriptions" class="pd-accent-link">Manage <i class="bi bi-arrow-right"></i></a>
+                </div>
+
+                @if (Model.TodaysMedications.Count > 0)
+                {
+                    <div class="d-flex flex-column gap-3">
+                        @foreach (var med in Model.TodaysMedications)
+                        {
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <div class="d-flex align-items-center gap-3 min-w-0">
+                                    <span class="mr-med-icon"><i class="bi bi-capsule"></i></span>
+                                    <div class="min-w-0">
+                                        <div class="fw-semibold text-truncate">@med.MedicationName</div>
+                                        <div class="mr-muted small text-truncate">@med.Subtitle</div>
+                                    </div>
+                                </div>
+                                <span class="mr-muted small fw-medium flex-shrink-0">@med.TimeOrStatusLabel</span>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="pd-empty-box">No prescribed medications listed yet.</div>
+                }
+            </section>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/patient-dashboard.js" asp-append-version="true"></script>
+}

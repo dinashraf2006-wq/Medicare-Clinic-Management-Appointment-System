@@ -90,3 +90,36 @@
         cursor: pointer;
         transition: transform 0.12s ease, border-color 0.12s ease;
     }
+
+.shefa-pagination .page-link {
+    color: var(--shefa-navy);
+    background-color: #ffffff;
+    border: 1px solid var(--shefa-line);
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+    .shefa-pagination .page-link:hover {
+        color: var(--shefa-primary-dark);
+        background-color: var(--shefa-primary-soft);
+        border-color: var(--shefa-primary);
+    }
+
+.shefa-pagination .page-item.active .page-link {
+    color: #ffffff;
+    background-color: var(--shefa-primary);
+    border-color: var(--shefa-primary);
+}
+
+    .shefa-pagination .page-item.active .page-link:hover {
+        background-color: var(--shefa-primary-dark);
+        border-color: var(--shefa-primary-dark);
+    }
+
+.shefa-pagination .page-item.disabled .page-link {
+    color: var(--shefa-muted);
+    background-color: var(--shefa-bg);
+    border-color: var(--shefa-line);
+    opacity: 0.65;
+}
